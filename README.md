@@ -13,6 +13,7 @@ py -3.12 -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 copy ..\.env.example .env
+alembic upgrade head   # first set JWT_SECRET in .env
 uvicorn app.main:app --reload
 ```
 

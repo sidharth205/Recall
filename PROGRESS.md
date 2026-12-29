@@ -6,18 +6,18 @@
 - [x] 0.1 Monorepo folder structure
 - [x] 0.2 FastAPI app, config, `/health`, one passing test, lint clean
 - [ ] 0.3 Install Git, Python 3.12, Docker Desktop on your PC
-- [ ] 0.4 Run the backend locally (README)
-- [ ] 0.5 `docker compose up -d`, then `/health/db` returns ok
+- [x] 0.4 Run the backend locally (README)
+- [x] 0.5 `docker compose up -d`, then `/health/db` returns ok
 - [ ] 0.6 Create GitHub repo and push
 - [ ] 0.7 CI passes on GitHub (workflow written, not yet run)
 
 ## Phase 1: Foundations
-- [ ] 1.1 SQLAlchemy models: users, refresh_tokens, workspaces
-- [ ] 1.2 Alembic setup and first migration
-- [ ] 1.3 Password hashing and JWT access tokens
-- [ ] 1.4 Register, login, refresh, logout
-- [ ] 1.5 Workspace CRUD with ownership checks
-- [ ] 1.6 Tests, including user A cannot reach user B's workspace
+- [x] 1.1 SQLAlchemy models: users, refresh_tokens, workspaces
+- [x] 1.2 Alembic setup and first migration
+- [x] 1.3 Password hashing and JWT access tokens
+- [x] 1.4 Register, login, refresh, logout
+- [x] 1.5 Workspace CRUD with ownership checks
+- [x] 1.6 Tests, including user A cannot reach user B's workspace
 
 ## Phase 2: Document ingestion
 - [ ] 2.1 Upload validation and R2 storage
