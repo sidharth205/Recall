@@ -5,9 +5,12 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
+from app.api import auth, workspaces
 from app.db.postgres import get_db
 
 app = FastAPI(title="Recall API", version="0.1.0")
+app.include_router(auth.router)
+app.include_router(workspaces.router)
 
 
 @app.get("/health")
