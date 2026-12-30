@@ -4,8 +4,9 @@ from fastapi import APIRouter, HTTPException
 from sqlalchemy import select
 
 from app.core.dependencies import CurrentUser, Db
-from app.db.models import User, Workspace
+from app.db.models import Document, User, Workspace
 from app.schemas import WorkspaceCreate, WorkspaceOut, WorkspaceUpdate
+from app.services import storage
 
 router = APIRouter(prefix="/workspaces", tags=["workspaces"])
 
@@ -49,5 +50,11 @@ def edit(workspace_id: uuid.UUID, body: WorkspaceUpdate, db: Db, user: CurrentUs
 
 @router.delete("/{workspace_id}", status_code=204)
 def remove(workspace_id: uuid.UUID, db: Db, user: CurrentUser) -> None:
-    db.delete(owned(db, user, workspace_id))
+    workspace = owned(db, user, workspace_id)
+    keys = db.scalars(
+        select(Document.storage_key).where(Document.workspace_id == workspace.id)
+    ).all()
+    db.delete(workspace)
     db.commit()
+    for key in keys:
+        storage.delete(key)

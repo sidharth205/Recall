@@ -12,7 +12,8 @@ class Settings(BaseSettings):
     jwt_secret: SecretStr = Field(min_length=32)  # no default on purpose
     access_token_minutes: int = 15
     refresh_token_days: int = 30
-
+    storage_dir: str = "storage"
+    max_upload_mb: int = 20
 
 @lru_cache
 def get_settings() -> Settings:
